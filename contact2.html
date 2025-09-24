@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact</title>
+  <link rel="stylesheet" href="style2.css">
+  <style>
+    /* Contact page specific styling */
+    .contact-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .contact-form-container,
+    .contact-info-container {
+      flex: 1;
+      min-width: 300px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+
+    .contact-form-container h2,
+    .contact-info-container h2 {
+      color: #4a65f6;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .contact-form .form-group {
+      margin-bottom: 20px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #4a65f6;
+      box-shadow: 0 0 6px rgba(74,101,246,0.4);
+    }
+
+    .contact-form button {
+      width: 100%;
+      padding: 14px;
+      background: #4a65f6;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: #3748c6;
+    }
+
+    .success {
+      color: green;
+      text-align: center;
+      margin-top: 15px;
+      display: none;
+      font-weight: bold;
+    }
+
+    .contact-info-container p,
+    .contact-info-container a {
+      font-size: 1.05rem;
+      color: #333;
+      margin-bottom: 15px;
+      display: block;
+      text-align: left;
+    }
+
+    .contact-info-container a {
+      color: #4a65f6;
+      text-decoration: none;
+    }
+
+    .contact-info-container a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .contact-section {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body class="main-page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-left">
+      <img src="Logo-(1).png" alt="Logo Left">
+    </div>
+    <div class="logo-center">
+      <img src="Logo2.png" alt="Logo Center">
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li><a href="index2.html">Home</a></li>
+      <li><a href="about2.html">About</a></li>
+      <li><a href="gallery2.html">Portfolio</a></li>
+      <li><a href="contact2.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="content-wrapper">
+    <div class="side-column"></div>
+
+    <div class="main-content">
+      <section class="contact-section">
+
+        <!-- Form Column -->
+        <div class="contact-form-container">
+          <h2>Contact Me</h2>
+          <form id="contactForm" class="contact-form">
+            <div class="form-group">
+              <input type="text" name="Name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" name="Email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+              <textarea name="Message" placeholder="Your Message" rows="6" required></textarea>
+            </div>
+            <div class="form-group">
+              <button type="submit">Send Message</button>
+            </div>
+          </form>
+          <p class="success" id="successMsg">✅ Your form was submitted (simulation only).</p>
+        </div>
+
+        <!-- Contact Info Column -->
+        <div class="contact-info-container">
+          <h2>Get in Touch</h2>
+          <p>Email: <a href="mailto:271589@pcti.mobi" target="_blank">271589@pcti.mobi</a></p>
+          <p>Phone: +1 234 567 890</p>
+          <p>Address: 123 67st New Jersey</p>
+          <p>Availability:</p>
+          <p>Morning: 6am - 11am</p>
+          <p>Evening: 3pm - 11pm</p>
+        </div>
+
+      </section>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Your Name |
+      <a href="#">Twitter</a> |
+      <a href="#">LinkedIn</a> |
+      <a href="#">GitHub</a>
+    </p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const successMsg = document.getElementById('successMsg');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      successMsg.style.display = 'block';
+      setTimeout(() => {
+        form.reset();
+        successMsg.style.display = 'none';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
